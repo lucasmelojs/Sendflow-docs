@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>STLFLIX · Sendflow · Documentação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --stl-blue: #2D6BFF;
+    --stl-blue-light: #5B8DEF;
+    --stl-blue-dark: #1A3FBE;
+    --stl-blue-glow: rgba(45, 107, 255, 0.35);
+    --stl-bg: #07090F;
+    --stl-bg-2: #0F1320;
+    --stl-bg-3: #161B2C;
+    --stl-border: #1E2538;
+    --stl-text: #F5F7FF;
+    --stl-text-dim: #B3BCD4;
+    --stl-text-muted: #6C7691;
+    --stl-success: #46D369;
+    --stl-warn: #F5A623;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--stl-bg);
+    color: var(--stl-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Hero / Header */
+  .hero {
+    position: relative;
+    padding: 72px 24px 56px;
+    background:
+      radial-gradient(ellipse at top left, rgba(45, 107, 255, 0.14) 0%, transparent 55%),
+      linear-gradient(180deg, #04060C 0%, var(--stl-bg) 100%);
+    border-bottom: 1px solid var(--stl-border);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(45, 107, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45, 107, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 40px;
+  }
+
+  .brand-logo-img {
+    height: 40px;
+    width: auto;
+  }
+
+  .brand-pipe {
+    color: var(--stl-border);
+    font-weight: 200;
+    font-size: 28px;
+  }
+
+  .brand-product {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--stl-text-dim);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  h1 {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 300;
+    font-size: clamp(40px, 6vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+    color: var(--stl-text);
+  }
+
+  h1 .accent {
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--stl-blue-light) 0%, var(--stl-blue) 50%, var(--stl-blue-dark) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--stl-text-dim);
+    max-width: 700px;
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    color: var(--stl-text-muted);
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .hero-meta span { display: flex; align-items: center; gap: 8px; }
+  .hero-meta .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--stl-blue); box-shadow: 0 0 10px var(--stl-blue); }
+
+  /* Container */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 24px 100px;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 60px;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    border-left: 2px solid var(--stl-border);
+    padding-left: 20px;
+  }
+
+  .sidebar-title {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--stl-text-muted);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    list-style: none;
+  }
+
+  .sidebar-nav a {
+    color: var(--stl-text-dim);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: block;
+    transition: all 0.2s ease;
+    border-left: 2px solid transparent;
+    margin-left: -22px;
+    padding-left: 22px;
+  }
+
+  .sidebar-nav a:hover {
+    color: var(--stl-text);
+    background: var(--stl-bg-2);
+    border-left-color: var(--stl-blue);
+  }
+
+  /* Main content */
+  .main { min-width: 0; }
+
+  section {
+    margin-bottom: 64px;
+    scroll-margin-top: 24px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--stl-blue-light);
+    margin-bottom: 14px;
+  }
+
+  h2 {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 500;
+    font-size: clamp(24px, 3vw, 32px);
+    letter-spacing: -0.5px;
+    margin-bottom: 28px;
+    color: var(--stl-text);
+    position: relative;
+    padding-bottom: 14px;
+  }
+
+  h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: var(--stl-blue);
+    border-radius: 2px;
+  }
+
+  h3 {
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+    margin-bottom: 10px;
+    color: var(--stl-text);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: linear-gradient(180deg, var(--stl-bg-2) 0%, var(--stl-bg-3) 100%);
+    border: 1px solid var(--stl-border);
+    border-radius: 10px;
+    padding: 24px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--stl-blue-light), var(--stl-blue), var(--stl-blue-dark));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .card:hover {
+    border-color: rgba(45, 107, 255, 0.45);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(45, 107, 255, 0.2);
+  }
+
+  .card:hover::before { transform: scaleX(1); }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(91, 141, 239, 0.18), rgba(45, 107, 255, 0.12));
+    border: 1px solid rgba(45, 107, 255, 0.25);
+    color: var(--stl-blue-light);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+
+  .card p { color: var(--stl-text-dim); font-size: 15px; }
+
+  /* Info blocks */
+  .info-block {
+    background: var(--stl-bg-2);
+    border: 1px solid var(--stl-border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+  }
+
+  .info-block p, .info-block li {
+    color: var(--stl-text-dim);
+    font-size: 15px;
+  }
+
+  .info-block ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .info-block li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 8px;
+  }
+
+  .info-block li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 8px;
+    height: 8px;
+    background: linear-gradient(135deg, var(--stl-blue-light), var(--stl-blue));
+    border-radius: 2px;
+    transform: rotate(45deg);
+  }
+
+  /* Stat cards */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .stat {
+    background: linear-gradient(135deg, var(--stl-bg-2) 0%, var(--stl-bg-3) 100%);
+    border: 1px solid var(--stl-border);
+    border-left: 4px solid var(--stl-blue);
+    border-radius: 10px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat::after {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, var(--stl-blue-glow) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--stl-text-muted);
+    margin-bottom: 8px;
+  }
+
+  .stat-value {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    font-size: 44px;
+    letter-spacing: -1.5px;
+    background: linear-gradient(135deg, var(--stl-blue-light), var(--stl-blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    margin-bottom: 4px;
+    position: relative;
+  }
+
+  .stat-desc {
+    font-size: 14px;
+    color: var(--stl-text-dim);
+  }
+
+  /* Callouts */
+  .callout {
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 16px 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .callout-warning {
+    background: rgba(245, 166, 35, 0.08);
+    border: 1px solid rgba(245, 166, 35, 0.3);
+    border-left: 4px solid var(--stl-warn);
+  }
+
+  .callout-info {
+    background: rgba(45, 107, 255, 0.08);
+    border: 1px solid rgba(45, 107, 255, 0.3);
+    border-left: 4px solid var(--stl-blue);
+  }
+
+  .callout-success {
+    background: rgba(70, 211, 105, 0.06);
+    border: 1px solid rgba(70, 211, 105, 0.25);
+    border-left: 4px solid var(--stl-success);
+  }
+
+  .callout-icon {
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .callout-warning .callout-icon { color: var(--stl-warn); }
+  .callout-info .callout-icon { color: var(--stl-blue-light); }
+  .callout-success .callout-icon { color: var(--stl-success); }
+
+  .callout p { color: var(--stl-text); font-size: 15px; }
+
+  /* Breadcrumb / path */
+  .path {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--stl-bg-3);
+    border: 1px solid var(--stl-border);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--stl-text-dim);
+    font-family: 'JetBrains Mono', 'Menlo', monospace;
+    margin-bottom: 14px;
+  }
+
+  .path .arrow { color: var(--stl-blue-light); }
+
+  /* Inline video block */
+  .video-block {
+    margin-top: 24px;
+    background: var(--stl-bg-2);
+    border: 1px solid var(--stl-border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .video-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--stl-border);
+    background: linear-gradient(180deg, rgba(45, 107, 255, 0.05) 0%, transparent 100%);
+  }
+
+  .video-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--stl-blue-light);
+    font-weight: 500;
+  }
+
+  .video-label::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--stl-blue);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--stl-blue-glow);
+  }
+
+  .video-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--stl-text);
+    letter-spacing: -0.2px;
+  }
+
+  .video-embed {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    background: #000;
+  }
+
+  .video-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  @media (max-width: 600px) {
+    .video-header { flex-direction: column; align-items: flex-start; gap: 6px; }
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--stl-border);
+    padding: 40px 24px;
+    text-align: center;
+    background: #04060C;
+  }
+
+  footer .brand-logo-img {
+    height: 32px;
+    margin-bottom: 14px;
+    opacity: 0.85;
+  }
+
+  footer p {
+    color: var(--stl-text-muted);
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .container { grid-template-columns: 1fr; gap: 40px; padding-top: 40px; }
+    .sidebar { position: static; border-left: none; border-top: 2px solid var(--stl-border); padding-left: 0; padding-top: 20px; }
+    .sidebar-nav { flex-direction: row; flex-wrap: wrap; }
+    .sidebar-nav a { margin-left: 0; padding-left: 12px; border-left: none; border-bottom: 2px solid transparent; }
+    .sidebar-nav a:hover { border-left-color: transparent; border-bottom-color: var(--stl-blue); }
+    .hero { padding: 50px 24px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">
+      <img src="logo.png" alt="STLFLIX" class="brand-logo-img" />
+      <span class="brand-pipe">|</span>
+      <div class="brand-product">SENDFLOW DOCS</div>
+    </div>
+    <h1>SENDFLOW<br /><span class="accent">PLAYBOOK</span></h1>
+    <p class="hero-subtitle">Manual operacional do Sendflow — modos de campanha, limites de grupos, automações e fluxos de mensagem. Tudo que sua operação precisa para escalar com segurança.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <aside class="sidebar">
+    <div class="sidebar-title">Navegação</div>
+    <ul class="sidebar-nav">
+      <li><a href="#criando-campanhas">01 · Criando Campanhas</a></li>
+      <li><a href="#modos">02 · Modos de Campanha</a></li>
+      <li><a href="#limites">03 · Limites de Grupos</a></li>
+      <li><a href="#admins">04 · Administradores</a></li>
+      <li><a href="#seguro">05 · Modo Seguro</a></li>
+      <li><a href="#tipos-mensagens">06 · Tipos de Mensagens</a></li>
+      <li><a href="#agendamento">07 · Criação / Agendamento</a></li>
+      <li><a href="#modelos">08 · Modelo de Mensagem</a></li>
+      <li><a href="#automatica">09 · Mensagem Automática</a></li>
+      <li><a href="#sequencia">10 · Sequência</a></li>
+      <li><a href="#broadcasts">11 · Criando Broadcasts</a></li>
+      <li><a href="#deeplink">12 · Deeplink</a></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+
+    <section id="criando-campanhas">
+      <span class="section-tag">01 · Vídeo</span>
+      <h2>Criando Campanhas</h2>
+      <div class="video-block">
+        <div class="video-header">
+          <span class="video-label">Vídeo</span>
+          <span class="video-title">Criando Campanhas</span>
+        </div>
+        <div class="video-embed">
+          <iframe src="https://player.vimeo.com/video/1194105878?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="modos">
+      <span class="section-tag">02 · Distribuição</span>
+      <h2>Modos de Campanha</h2>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">CP</div>
+          <h3>Campanha</h3>
+          <p>Os usuários são enviados <strong>um a um</strong> para os grupos, sem nenhum modelo de distribuição automática.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">LS</div>
+          <h3>Lista</h3>
+          <p>O Sendflow <strong>equilibra automaticamente</strong> o número de usuários entre os grupos disponíveis, mantendo a carga uniforme.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">RD</div>
+          <h3>Aleatório</h3>
+          <p>Ideal para <strong>Lives</strong>: distribui o tráfego em tempo real entre os grupos, evitando sobrecarga dos links de entrada.</p>
+        </div>
+      </div>
+      <div class="video-block">
+        <div class="video-header">
+          <span class="video-label">Vídeo</span>
+          <span class="video-title">Modos de Campanha — Campanha, Lista e Aleatório</span>
+        </div>
+        <div class="video-embed">
+          <iframe src="https://player.vimeo.com/video/1194105877?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="limites">
+      <span class="section-tag">03 · Capacidade</span>
+      <h2>Limites de Grupos e Comunidades</h2>
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat-label">Grupos</div>
+          <div class="stat-value">600</div>
+          <div class="stat-desc">Usuários máximos por grupo</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Comunidades</div>
+          <div class="stat-value">1.200</div>
+          <div class="stat-desc">Usuários máximos por comunidade</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="admins">
+      <span class="section-tag">04 · Operação</span>
+      <h2>Administradores por Grupo</h2>
+      <div class="info-block">
+        <ul>
+          <li>Cada grupo precisa ter entre <strong>3 e 4 administradores</strong> (administradores não são contas).</li>
+          <li>Os contatos <strong>entre contas</strong> já foram criados.</li>
+        </ul>
+      </div>
+      <div class="callout callout-warning">
+        <div class="callout-icon">IMPORTANTE</div>
+        <p>Todos os administradores devem ter os contatos salvos entre si — tanto <strong>entre contas</strong> quanto <strong>entre contas e administradores</strong>. Falhas nesse setup quebram a entrega.</p>
+      </div>
+    </section>
+
+    <section id="seguro">
+      <span class="section-tag">05 · Anti-bloqueio</span>
+      <h2>Modo Seguro</h2>
+      <div class="info-block">
+        <p>Mais lento, porém garante os <strong>delays</strong> e a <strong>randomização das atividades</strong> para burlar o sistema anti-bot da plataforma.</p>
+      </div>
+      <div class="callout callout-success">
+        <div class="callout-icon">RECOMENDADO</div>
+        <p>Use Modo Seguro em qualquer operação onde a continuidade das contas é mais crítica do que a velocidade de entrega.</p>
+      </div>
+    </section>
+
+    <section id="tipos-mensagens">
+      <span class="section-tag">06 · Vídeo</span>
+      <h2>Tipos de Mensagens</h2>
+      <div class="video-block">
+        <div class="video-header">
+          <span class="video-label">Vídeo</span>
+          <span class="video-title">Tipos de Mensagens</span>
+        </div>
+        <div class="video-embed">
+          <iframe src="https://player.vimeo.com/video/1194105880?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="agendamento">
+      <span class="section-tag">07 · Timing</span>
+      <h2>Criação / Agendamento</h2>
+      <div class="info-block">
+        <p>Roda no <strong>mesmo fluxo</strong> de cadastro de novas mensagens, porém com execução agendada para uma data e horário definidos.</p>
+      </div>
+    </section>
+
+    <section id="modelos">
+      <span class="section-tag">08 · Templates</span>
+      <h2>Modelo de Mensagem</h2>
+      <div class="path">
+        <span>Menu Modelo de Mensagem</span>
+        <span class="arrow">/</span>
+        <span>Menu Mensagens</span>
+      </div>
+      <div class="info-block">
+        <p>São <strong>padrões de mensagens</strong> que podem ser reutilizados entre campanhas, grupos ou comunidades — garantindo consistência de comunicação e velocidade de setup.</p>
+      </div>
+    </section>
+
+    <section id="automatica">
+      <span class="section-tag">09 · Automação</span>
+      <h2>Mensagem Automática</h2>
+      <div class="path">
+        <span>Menu Automações</span>
+        <span class="arrow">/</span>
+        <span>Menu Mensagens</span>
+      </div>
+      <div class="callout callout-info">
+        <div class="callout-icon">REGRA</div>
+        <p>Adicione um <strong>delay de 2 a 3 minutos</strong> para que nenhum participante fique de fora do envio.</p>
+      </div>
+    </section>
+
+    <section id="sequencia">
+      <span class="section-tag">10 · Workflow</span>
+      <h2>Sequência</h2>
+      <div class="info-block">
+        <p>O Sendflow permite criar <strong>sequências de ações</strong> encadeadas, perfeitas para fluxos complexos de boas-vindas, nutrição ou follow-up.</p>
+      </div>
+      <div class="path">
+        <span>Menu Automações</span>
+        <span class="arrow">→</span>
+        <span>Criar Sequência</span>
+        <span class="arrow">→</span>
+        <span>Adicionar Ações</span>
+      </div>
+    </section>
+
+    <section id="broadcasts">
+      <span class="section-tag">11 · Vídeo</span>
+      <h2>Criando Broadcasts</h2>
+      <div class="video-block">
+        <div class="video-header">
+          <span class="video-label">Vídeo</span>
+          <span class="video-title">Criando Broadcasts</span>
+        </div>
+        <div class="video-embed">
+          <iframe src="https://player.vimeo.com/video/1194105879?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;dnt=1" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="deeplink">
+      <span class="section-tag">12 · Links</span>
+      <h2>Deeplink</h2>
+      <div class="info-block">
+        <p>Ferramenta <strong>nativa</strong> para encurtar links dentro do Sendflow.</p>
+      </div>
+      <div class="callout callout-warning">
+        <div class="callout-icon">RESTRIÇÃO</div>
+        <p>Não é permitido encurtar os <strong>links de entrada</strong> dos grupos ou comunidades — sempre use o link original da plataforma.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <img src="logo.png" alt="STLFLIX" class="brand-logo-img" />
+  <p>SENDFLOW DOCS · CUSTOMER SUCCESS · 2026</p>
+</footer>
+
+</body>
+</html>
